@@ -1,0 +1,16 @@
+[
+  {
+    "name": "single-step symbol lookup",
+    "question": "Where is ErrUnauthorized defined?",
+    "required_citations": ["auth/errors.go:5"],
+    "max_tool_calls": 2,
+    "max_cost_usd": 0.001
+  },
+  {
+    "name": "multi-step authentication explanation",
+    "question": "How does authentication read the bearer token?",
+    "required_citations": ["auth/middleware.go:10-15"],
+    "max_tool_calls": 4,
+    "max_cost_usd": 0.002
+  }
+]
