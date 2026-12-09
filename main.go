@@ -23,7 +23,7 @@ func main() {
 		log.Fatalf("resolve root: %v", err)
 	}
 
-	agent := newAgent(demoModel{}, newTools(absRoot))
+	agent := newAgent(scriptedModel{}, newTools(absRoot))
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /answer", func(w http.ResponseWriter, r *http.Request) {
 		var req answerRequest

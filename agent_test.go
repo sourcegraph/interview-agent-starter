@@ -6,7 +6,7 @@ import (
 )
 
 func TestAgentAnswersAfterOneToolCall(t *testing.T) {
-	agent := newAgent(demoModel{}, newTools("sample-repo"))
+	agent := newAgent(scriptedModel{}, newTools("sample-repo"))
 
 	result, err := agent.run(context.Background(), "Where is ErrUnauthorized defined?")
 	if err != nil {

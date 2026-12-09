@@ -28,12 +28,12 @@ func (u *usage) add(other usage) {
 	u.CostUSD += other.CostUSD
 }
 
-// demoModel stands in for a hosted model so the interview is deterministic and
-// does not require credentials. Its responses exercise the same model boundary
-// as a production implementation.
-type demoModel struct{}
+// scriptedModel stands in for a hosted model so the interview is deterministic
+// and does not require credentials.
+// Its responses exercise the same model boundary as a production implementation.
+type scriptedModel struct{}
 
-func (demoModel) next(ctx context.Context, question string, results []toolResult) (modelResponse, error) {
+func (scriptedModel) next(ctx context.Context, question string, results []toolResult) (modelResponse, error) {
 	if err := ctx.Err(); err != nil {
 		return modelResponse{}, err
 	}
